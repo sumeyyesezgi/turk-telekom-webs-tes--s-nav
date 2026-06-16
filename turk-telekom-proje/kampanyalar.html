@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Telekom - Avantajlı Kampanyalar</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- KAMPANYALAR SAYFASINA ÖZEL GELİŞMİŞ TASARIM KODLARI -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        /* ZORUNLU SABİT ÜST UYARI ALANI */
+        .sabit-uyari {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: red;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            line-height: 20px;
+            z-index: 9999;
+            font-weight: bold;
+        }
+        .sayfa-kapsayici {
+            margin-top: 20px;
+        }
+        /* Modern Hero Alanı */
+        .modern-hero {
+            background: linear-gradient(135deg, #003366 0%, #002244 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+        }
+        .modern-hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .modern-hero p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        /* Kampanya Grid Düzeni */
+        .kampanya-konteyner {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .bolum-aciklama {
+            text-align: center;
+            color: #003366;
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        .kampanya-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        /* Kampanya Kart Tasarımı */
+        .kampanya-kart {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border: 1px solid #eef2f5;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .kampanya-kart:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+        /* Kampanya Etiketleri (Badge) */
+        .kampanya-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-populer { background-color: #ff9900; }
+        .badge-yeni { background-color: #00cc66; }
+        .badge-ogrenci { background-color: #9933ff; }
+        .badge-kurumsal { background-color: #003366; }
+
+        /* Kart İçerik Alanları */
+        .kart-ust-alan {
+            padding: 30px 25px 20px 25px;
+            background: linear-gradient(to bottom, #fcfdfe, #ffffff);
+            border-bottom: 1px solid #f5f8fa;
+        }
+        .kart-ust-alan .kategori {
+            font-size: 12px;
+            color: #0099cc;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .kart-ust-alan h3 {
+            color: #003366;
+            font-size: 20px;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+        .kart-ust-alan p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        /* Fiyat ve Aksiyon Alanı */
+        .kart-alt-alan {
+            padding: 20px 25px 25px 25px;
+            background-color: #ffffff;
+        }
+        .fiyat-kutusu {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .fiyat-eski {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        .fiyat-yeni {
+            font-size: 28px;
+            font-weight: bold;
+            color: #003366;
+        }
+        .fiyat-sure {
+            font-size: 13px;
+            color: #666;
+        }
+        .detay-btn {
+            display: block;
+            text-align: center;
+            background-color: #f0f4f8;
+            color: #003366;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .detay-btn:hover {
+            background-color: #003366;
+            color: white;
+        }
+        /* Bilgilendirme Kutusu */
+        .alt-not-kutusu {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            text-align: center;
+            border: 1px solid #eef2f5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZORUNLU SABİT ÜST UYARI ALANI -->
+    <div class="sabit-uyari">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+
+    <div class="sayfa-kapsayici">
+        <!-- HEADER VE MENÜ -->
+        <header class="site-header">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/T%C3%BCrk_Telekom_logo.svg" alt="Türk Telekom" height="40">
+            </div>
+            <nav class="ana-menu">
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hizmetler.html">Hizmetler</a></li>
+                    <li><a href="kampanyalar.html">Kampanyalar</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- KAHRAMAN (HERO) ALANI -->
+        <section class="modern-hero">
+            <h1>Cazip Kampanyalar, Benzersiz Avantajlar</h1>
+            <p>Bütçenize en uygun çözümleri, Türk Telekom kalitesi ve kaçırılmayacak dönemsel fırsatlarla hemen keşfedin.</p>
+        </section>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="kampanya-konteyner">
+            
+            <div class="bolum-aciklama">Sizin İçin Seçtiğimiz Öne Çıkan Fırsatlar</div>
+
+            <div class="kampanya-grid">
+                
+                <!-- Örnek 1: Ev İnterneti - İlk 3 Ay Bizden -->
+                <div class="kampanya-kart">
+                    <span class="kampanya-badge badge-populer">En Popüler</span>
+                    <div class="kart-ust-alan">
+                        <span class="kategori">Ev İnterneti</span>
+                        <h3>İlk 3 Ay Bizden Kampanyası</h3>
+                        <p>100 Mbps'ye kadar yüksek hızlı limitsiz fiber internete geçiş yapın, ilk 3 ay boyunca hiçbir ücret ödemeyin.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-eski">450 TL</span>
+                            <span class="fiyat-yeni">310</span>
+                            <span class="fiyat-sure">TL / Ay'dan başlayanlar</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">Başvuru Yap</a>
+                    </div>
+                </div>
+
+                <!-- Örnek 2: Mobil - Yıldızlı Geceler -->
+                <div class="kampanya-kart">
+                    <span class="kampanya-badge badge-yeni">Yeni</span>
+                    <div class="kart-ust-alan">
+                        <span class="kategori">Mobil Faturalı</span>
+                        <h3>Yıldızlı Geceler Tarifesi</h3>
+                        <p>Her yöne 20 GB internet, 1000 dakika ve geceleri tam sınırsız internet keyfiyle sosyal medyada özgürce dolaşın.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-yeni">245</span>
+                            <span class="fiyat-sure">TL / Ay</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">Hemen Geç</a>
+                    </div>
+                </div>
+
+                <!-- Örnek 3: Öğrenciye Özel - Kampüs Fırsatı -->
+                <div class="kampanya-kart">
+                    <span class="kampanya-badge badge-ogrenci">Öğrenci</span>
+                    <div class="kart-ust-alan">
+                        <span class="kategori">Genç Telekom</span>
+                        <h3>Kampüs Bağlantı Kampanyası</h3>
+                        <p>Öğrenci belgesini getiren tüm üniversitelilere özel, taahhütsüz ev interneti ve mobil paketlerde ek %25 indirim fırsatı.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-eski">300 TL</span>
+                            <span class="fiyat-yeni">195</span>
+                            <span class="fiyat-sure">TL / Ay</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">Belgenle Başvur</a>
+                    </div>
+                </div>
+
+                <!-- Örnek 4: Dijital TV - Tivibu Sinema Şöleni -->
+                <div class="kampanya-kart">
+                    <div class="kart-ust-alan">
+                        <span class="kategori">Televizyon</span>
+                        <h3>Tivibu Sinema & Spor Paketi</h3>
+                        <p>Avrupa kupalarından en yeni gişe rekortmeni filmlere kadar yüzlerce içerik, internetinizin yanına ilk 12 ay sabit fiyat garantisiyle.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-eski">180 TL</span>
+                            <span class="fiyat-yeni">99</span>
+                            <span class="fiyat-sure">TL / Ay</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">İncele ve Satın Al</a>
+                    </div>
+                </div>
+
+                <!-- Örnek 5: Numara Taşıma - Cayma Bedeli Bizden -->
+                <div class="kampanya-kart">
+                    <span class="kampanya-badge badge-yeni">Yeni</span>
+                    <div class="kart-ust-alan">
+                        <span class="kategori">Faturalı & Sabit</span>
+                        <h3>Yarı Yolda Bırakmayan Kampanya</h3>
+                        <p>Diğer operatörlerden Türk Telekom'a geçen müşterilerimizin mevcut taahhüt cayma bedellerini 1000 TL'ye kadar biz karşılıyoruz.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-yeni">Ücretsiz</span>
+                            <span class="fiyat-sure">Geçiş Desteği</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">Numaranı Taşı</a>
+                    </div>
+                </div>
+
+                <!-- Örnek 6: Kurumsal / Esnaf - Esnafa Can Suyu -->
+                <div class="kampanya-kart">
+                    <span class="kampanya-badge badge-kurumsal">Kurumsal</span>
+                    <div class="kart-ust-alan">
+                        <span class="kategori">İş Yerine Özel</span>
+                        <h3>Esnafa Güç Katan Fiber</h3>
+                        <p>İş yerleri için yüksek yüklenebilir (upload) hızlı statik IP içeren fiber internet ve yanına ücretsiz kurumsal bulut desteği.</p>
+                    </div>
+                    <div class="kart-alt-alan">
+                        <div class="fiyat-kutusu">
+                            <span class="fiyat-yeni">420</span>
+                            <span class="fiyat-sure">TL / Ay'dan itibaren</span>
+                        </div>
+                        <a href="iletisim.html" class="detay-btn">Kurumsal Talep</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Alt Bilgilendirme Notu -->
+            <section class="alt-not-kutusu" style="margin-top: 50px;">
+                <p style="color: #888; font-size: 13px; margin: 0; line-height: 1.5;">
+                    * Yukarıda belirtilen fiyatlar, 12 veya 24 aylık yeni abonelik taahhütleri doğrultusunda hazırlanan örnek simülasyon senaryolarıdır. Kampanya detayları ve altyapı uygunluğu lokasyon bazlı değişiklik gösterebilir.
+                </p>
+            </section>
+
+        </main>
+
+        <!-- FOOTER ALANI -->
+        <footer class="site-footer">
+            <p>&copy; 2025 Türk Telekom Örnek Sitesi. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

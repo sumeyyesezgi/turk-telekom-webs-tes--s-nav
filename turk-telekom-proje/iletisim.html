@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Telekom - İletişim</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ZORUNLU SABİT ÜST UYARI ALANI -->
+    <div class="sabit-uyari">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+
+    <!-- HEADER VE MENÜ -->
+    <header class="site-header">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/T%C3%BCrk_Telekom_logo.svg" alt="Türk Telekom" height="40">
+        </div>
+        <nav class="ana-menu">
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="hizmetler.html">Hizmetler</a></li>
+                <li><a href="kampanyalar.html">Kampanyalar</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SAYFA BAŞLIK ALANI -->
+    <section class="hero" style="padding: 60px 20px; background: linear-gradient(135deg, #003366 0%, #002244 100%);">
+        <div class="hero-icerik">
+            <h1>İletişim ve Destek</h1>
+            <p>Sorularınız, önerileriniz veya başvuru talepleriniz için bize her zaman ulaşabilirsiniz.</p>
+        </div>
+    </section>
+
+    <!-- ANA İÇERİK ALANI (Modern İki Sütunlu Düzen) -->
+    <main class="ana-icerik" style="max-width: 1200px; margin: 50px auto; padding: 0 20px;">
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+            
+            <!-- SOL SÜTUN: Kurumsal İletişim Bilgileri -->
+            <div style="flex: 1 1 400px; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 6px solid #0099cc;">
+                <h2 style="color: #003366; margin-bottom: 25px; font-size: 24px;">Genel Müdürlük</h2>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #0099cc; margin-bottom: 5px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Adres</h4>
+                    <p style="color: #555; line-height: 1.6;">Turgut Özal Bulvarı, 06103 Aydınlıkevler, Ankara, Türkiye</p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #0099cc; margin-bottom: 5px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Müşteri Hizmetleri</h4>
+                    <p style="color: #003366; font-size: 20px; font-weight: bold;">444 1 444</p>
+                    <p style="color: #888; font-size: 13px;">7 gün 24 saat kesintisiz destek</p>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: #0099cc; margin-bottom: 5px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">E-Posta</h4>
+                    <p style="color: #555;">destek@turktelekom-ornek.com.tr</p>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 25px;">
+
+                <div>
+                    <h4 style="color: #0099cc; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Bizi Takip Edin</h4>
+                    <div style="display: flex; gap: 15px; color: #003366; font-weight: bold; font-size: 14px;">
+                        <span style="cursor:pointer; color: #003366;">Facebook</span> | 
+                        <span style="cursor:pointer; color: #003366;">X (Twitter)</span> | 
+                        <span style="cursor:pointer; color: #003366;">Instagram</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAĞ SÜTUN: Gelişmiş İletişim Formu -->
+            <div style="flex: 2 1 600px; background: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <h2 style="color: #003366; margin-bottom: 10px; font-size: 24px;">Hızlı Başvuru ve Mesaj Formu</h2>
+                <p style="color: #777; margin-bottom: 30px;">Aşağıdaki formu doldurarak ekiplerimizin size en kısa sürede dönüş yapmasını sağlayabilirsiniz.</p>
+                
+                <form id="iletisimFormu">
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <div class="form-eleman" style="flex: 1 1 250px; margin-bottom: 0;">
+                            <label for="adSoyad" style="color: #333; font-weight: bold; font-size: 14px;">Adınız Soyadınız *</label>
+                            <input type="text" id="adSoyad" placeholder="Örn: Ahmet Yılmaz" style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; transition: all 0.3s;">
+                        </div>
+                        <div class="form-eleman" style="flex: 1 1 250px; margin-bottom: 0;">
+                            <label for="konu" style="color: #333; font-weight: bold; font-size: 14px;">İlgilendiğiniz Hizmet</label>
+                            <select id="konu" style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px; background: white; color: #555;">
+                                <option value="internet">Evde İnternet Başvurusu</option>
+                                <option value="mobil">Mobil Faturalı / Faturasız</option>
+                                <option value="tivibu">Tivibu (TV) Aboneliği</option>
+                                <option value="diger">Diğer / Genel Öneri</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-eleman" style="margin-bottom: 25px;">
+                        <label for="mesaj" style="color: #333; font-weight: bold; font-size: 14px;">Mesajınız *</label>
+                        <textarea id="mesaj" rows="5" placeholder="Talebinizi detaylıca buraya yazabilirsiniz..." style="padding: 12px; border: 1px solid #ddd; border-radius: 6px; resize: vertical; transition: all 0.3s;"></textarea>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                        <button type="submit" class="gonder-btn" style="background: #003366; color: white; padding: 14px 35px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; transition: background 0.3s;">
+                            Formu Gönder
+                        </button>
+                        <p id="formUyari" style="font-weight: bold; font-size: 14px; margin: 0; display: none;"></p>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER ALANI -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Türk Telekom Örnek Sitesi. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

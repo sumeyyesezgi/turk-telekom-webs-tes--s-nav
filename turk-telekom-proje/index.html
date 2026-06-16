@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Telekom - Değerli Hissettirir</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- ANA SAYFAYA ÖZEL GELİŞMİŞ TASARIM KODLARI -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        /* Kahraman (Hero) Alanı Geliştirme */
+        .modern-hero {
+            background: linear-gradient(135deg, #003366 0%, #001122 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+        }
+        .modern-hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .modern-hero p {
+            font-size: 20px;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        .hero-butonlar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-ikincil {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        /* İstatistik Bölümü */
+        .istatistik-bar {
+            background-color: #ffffff;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 8px;
+        }
+        .istatistik-kutu {
+            text-align: center;
+            flex: 1 1 200px;
+        }
+        .istatistik-sayi {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0099cc;
+            margin-bottom: 5px;
+        }
+        .istatistik-metin {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+        /* Bölüm Başlıkları */
+        .bolum-baslik {
+            text-align: center;
+            margin: 60px 0 30px 0;
+        }
+        .bolum-baslik h2 {
+            color: #003366;
+            font-size: 32px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .bolum-baslik h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #0099cc;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Neden Biz Bölümü Grid Yapısı */
+        .neden-biz-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+        .neden-kutu {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            flex: 1 1 350px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-top: 4px solid #003366;
+        }
+        .neden-kutu h3 {
+            color: #003366;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+        .neden-kutu p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        /* Haberler ve Duyurular Bölümü */
+        .haberler-kapsayici {
+            background-color: #f0f4f8;
+            padding: 60px 20px;
+        }
+        .haber-kart-grup {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .haber-kart {
+            background: white;
+            border-radius: 6px;
+            flex: 1 1 280px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .haber-icerik {
+            padding: 20px;
+        }
+        .haber-tarih {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .haber-icerik h4 {
+            color: #003366;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .haber-icerik p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZORUNLU SABİT ÜST UYARI ALANI -->
+    <div class="sabit-uyari">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+
+    <!-- HEADER VE MENÜ -->
+    <header class="site-header">
+        <div class="logo">
+    <img src=https://upload.wikimedia.org/wikipedia/commons/9/9f/T%C3%BCrk_Telekom_logo.svg alt="Türk Telekom Logo" height="40">
+        </div>
+        <nav class="ana-menu">
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="hizmetler.html">Hizmetler</a></li>
+                <li><a href="kampanyalar.html">Kampanyalar</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MODERN HERO (KAHRAMAN) ALANI -->
+    <section class="modern-hero">
+        <div class="hero-icerik">
+            <h1>Türk Telekom ile Geleceğe Bağlanın</h1>
+            <p>Yüksek hızlı fiber internetten güçlü mobil altyapıya, dijital televizyon yayıncılığından yenilikçi servislerine kadar hayatın her anında yanınızdayız.</p>
+            <div class="hero-butonlar">
+                <a href="kampanyalar.html" class="btn" style="background-color: #0099cc; color: white;">Avantajlı Paketler</a>
+                <a href="hizmetler.html" class="btn-ikincil">Hizmetlerimizi İnceleyin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAYILARLA TÜRK TELEKOM (İSTATİSTİK BAR) -->
+    <section class="istatistik-bar">
+        <div class="istatistik-kutu">
+            <div class="istatistik-sayi">54+ Milyon</div>
+            <div class="istatistik-metin">Toplam Abone Sayısı</div>
+        </div>
+        <div class="istatistik-kutu">
+            <div class="istatistik-sayi">440.000+ km</div>
+            <div class="istatistik-metin">Fiber Altyapı Uzunluğu</div>
+        </div>
+        <div class="istatistik-kutu">
+            <div class="istatistik-sayi">%99</div>
+            <div class="istatistik-metin">Nüfus Kapsama Oranı</div>
+        </div>
+        <div class="istatistik-kutu">
+            <div class="istatistik-sayi">81 İl</div>
+            <div class="istatistik-metin">Kesintisiz Dijital Hizmet</div>
+        </div>
+    </section>
+
+    <!-- ÖZELLİKLER VE BAĞLANTILAR (HIZLI KATEGORİLER) -->
+    <main class="ana-icerik" style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+        
+        <div class="bolum-baslik">
+            <h2>Popüler Çözümlerimiz</h2>
+        </div>
+
+        <section class="ozellikler" style="padding: 0;">
+            <div class="kutu" style="border-bottom: 4px solid #0099cc;">
+                <h3>Evde Sınırsız Fiber</h3>
+                <p>Donma ve takılma yaşamadan, tüm cihazlardan aynı anda yüksek performanslı internetin tadını çıkarın.</p>
+                <a href="hizmetler.html" style="color:#0099cc; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">Daha Fazla Bilgi →</a>
+            </div>
+            <div class="kutu" style="border-bottom: 4px solid #0099cc;">
+                <h3>Güçlü Mobil Vizyon</h3>
+                <p>Yenilenen altyapımızla Türkiye'nin neresinde olursanız olun yüksek çekim gücü ve bol GB'lı tarifeler sizi bekliyor.</p>
+                <a href="hizmetler.html" style="color:#0099cc; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">Tarifeleri Gör →</a>
+            </div>
+            <div class="kutu" style="border-bottom: 4px solid #0099cc;">
+                <h3>Eğlencenin Adresi: Tivibu</h3>
+                <p>Canlı yayınları geri sarma, binlerce seç-izle içeriği ve spor organizasyonları televizyon ekranınızda.</p>
+                <a href="hizmetler.html" style="color:#0099cc; font-weight:bold; text-decoration:none; display:inline-block; margin-top:15px;">Keşfetmeye Başla →</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- NEDEN TÜRK TELEKOM? BÖLÜMÜ -->
+    <section class="bolum-baslik">
+        <h2>Neden Türk Telekom?</h2>
+    </section>
+
+    <section class="neden-biz-grid">
+        <div class="neden-kutu">
+            <h3>Yaygın ve Güçlü Altyapı</h3>
+            <p>Türkiye'nin her köşesine uzanan devasa fiber optik ağımızla, en ücra noktalara dahi kesintisiz ve kararlı veri transferi sağlıyoruz.</p>
+        </div>
+        <div class="neden-kutu">
+            <h3>7/24 Kesintisiz Destek</h3>
+            <p>Gelişmiş çağrı merkezimiz ve online destek kanallarımız ile her türlü soru ve teknik talebinizde anında çözüm üretiyoruz.</p>
+        </div>
+        <div class="neden-kutu">
+            <h3>Yerli Teknoloji Yatırımları</h3>
+            <p>Sadece bir telekom operatörü değil, siber güvenlikten yapay zekaya kadar yerli mühendislikle teknoloji üreten bir vizyona sahibiz.</p>
+        </div>
+    </section>
+
+    <!-- KURUMSAL HABERLER VE DUYURULAR -->
+    <section class="haberler-kapsayici">
+        <div class="bolum-baslik" style="margin-top: 0;">
+            <h2>Bizden Haberler</h2>
+        </div>
+        
+        <div class="haber-kart-grup">
+            <div class="haber-kart">
+                <div class="haber-icerik">
+                    <span class="haber-tarih">15 Haziran 2026</span>
+                    <h4>Sürdürülebilir Gelecek Yatırımları</h4>
+                    <p>Türk Telekom, karbon ayak izini azaltma hedefleri doğrultusunda güneş enerjisi santrallerine (GES) yaptığı yatırımları iki katına çıkardı.</p>
+                </div>
+            </div>
+            <div class="haber-kart">
+                <div class="haber-icerik">
+                    <span class="haber-tarih">02 Haziran 2026</span>
+                    <h4>Yeni Fiber Rekoru Açıklandı</h4>
+                    <p>Yılın ilk çeyreğinde fiber ağ altyapımızı büyüterek 440 bin kilometrenin üzerine çıkardık ve dijitalleşmede öncü rolümüzü koruduk.</p>
+                </div>
+            </div>
+            <div class="haber-kart">
+                <div class="haber-icerik">
+                    <span class="haber-tarih">22 Mayıs 2026</span>
+                    <h4>Genç yeteneklere Siber Kamp Kapıları Açılıyor</h4>
+                    <p>Türk Telekom Gelişim Üssü çatısı altında düzenlenecek olan geleneksel Siber Güvenlik Kampı için başvurular bugün itibarıyla başladı.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ALANI -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Türk Telekom Örnek Sitesi. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

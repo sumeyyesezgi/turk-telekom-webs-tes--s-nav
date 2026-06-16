@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Telekom - Hakkımızda / Kurumsal</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- GELİŞMİŞ VE KUSURSUZ İÇ CSS (Hata riskini sıfıra indirir) -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        /* ZORUNLU SABİT ÜST UYARI ALANI */
+        .sabit-uyari {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: red;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            line-height: 20px;
+            z-index: 9999;
+            font-weight: bold;
+        }
+        .sayfa-kapsayici {
+            margin-top: 20px;
+        }
+        /* Gelişmiş Hero Alanı */
+        .modern-hero {
+            background: linear-gradient(135deg, #003366 0%, #001f4d 50%, #001122 100%);
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+        .modern-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .modern-hero p {
+            font-size: 19px;
+            max-width: 850px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        /* Ana İçerik Alanı */
+        .hakkimizda-ana {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        /* Bölüm Başlık Stili */
+        .alt-baslik {
+            color: #003366;
+            font-size: 28px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .alt-baslik::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #0099cc;
+        }
+        /* İki Sütunlu Profil Düzeni */
+        .profil-seksonu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 70px;
+        }
+        .profil-sol {
+            flex: 2 1 600px;
+            line-height: 1.9;
+            font-size: 16px;
+            color: #444;
+        }
+        .profil-sol p {
+            margin-bottom: 20px;
+        }
+        .profil-sag {
+            flex: 1 1 350px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #003366;
+        }
+        .hizli-bakis-listesi {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0 0;
+        }
+        .hizli-bakis-listesi li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .hizli-bakis-listesi li:last-child {
+            border-bottom: none;
+        }
+        .hizli-bakis-listesi strong {
+            color: #003366;
+        }
+        /* Zaman Tüneli (Timeline) */
+        .timeline-container {
+            background: #ffffff;
+            padding: 50px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            margin-bottom: 70px;
+        }
+        .timeline-akisi {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .timeline-kart {
+            flex: 1 1 220px;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #0099cc;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .timeline-kart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .timeline-yil {
+            font-size: 26px;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 8px;
+            display: block;
+        }
+        /* Üçlü Strateji Bölümü (Vizyon, Misyon, Değerler) */
+        .strateji-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+        .strateji-kart {
+            flex: 1 1 300px;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border-bottom: 4px solid #0099cc;
+            transition: border-color 0.3s;
+        }
+        .strateji-kart:hover {
+            border-bottom-color: #003366;
+        }
+        .strateji-kart h3 {
+            color: #003366;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        .strateji-kart p, .strateji-kart li {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        /* İnovasyon ve Sürdürülebilirlik Şeridi */
+        .inovasyon-seksonu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: #003366;
+            color: white;
+            padding: 50px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .inovasyon-kutu {
+            flex: 1 1 45%;
+        }
+        .inovasyon-kutu h3 {
+            color: #0099cc;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        .inovasyon-kutu p {
+            opacity: 0.9;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .inovasyon-seksonu { padding: 30px; }
+            .modern-hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZORUNLU SABİT ÜST UYARI ALANI -->
+    <div class="sabit-uyari">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+
+    <div class="sayfa-kapsayici">
+        <!-- HEADER VE MENÜ -->
+        <header class="site-header">
+            <div class="logo">
+                <img src= "https://upload.wikimedia.org/wikipedia/commons/9/9f/T%C3%BCrk_Telekom_logo.svg" alt="Türk Telekom Logo" height="40">
+            </div>
+            <nav class="ana-menu">
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hizmetler.html">Hizmetler</a></li>
+                    <li><a href="campaigns.html">Kampanyalar</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- KAHRAMAN (HERO) ALANI -->
+        <section class="modern-hero">
+            <h1>Geleceğe Değer Katıyoruz</h1>
+            <p>180 yılı aşan köklü geçmişimizle Türkiye'nin iletişim altyapısını örüyor, yenilikçi teknolojilerle hayatı her an daha canlı ve kesintisiz kılıyoruz.</p>
+        </section>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="hakkimizda-ana">
+            
+            <!-- Bölüm 1: Kurumsal Profil -->
+            <section class="profil-seksonu">
+                <div class="profil-sol">
+                    <h2 class="alt-baslik">Kurumsal Profil</h2>
+                    <p>
+                        Türk Telekom, Türkiye'nin ilk entegre telekomünikasyon operatörüdür. Müşterilerin hızla değişen iletişim ve teknoloji ihtiyaçlarına en güçlü şekilde yanıt verebilmek adına; mobil, internet, ev telefonu ve dijital televizyon (Tivibu) hizmetlerini tek bir çatı altında bir araya getirmiştir.
+                    </p>
+                    <p>
+                        Geniş hizmet ağı ve zengin ürün yelpazesiyle hem bireysel hem de kurumsal müşterilerine kusursuz çözümler sunan şirketimiz, Türkiye'nin dijital dönüşüm yolculuğunun en büyük lokomotifi konumundadır. 81 ilde, 440 bin kilometreyi aşan fiber omurgamız ile dijital egemenliğimizin temel taşıyıcısı olmaktan gurur duyuyoruz.
+                    </p>
+                </div>
+                
+                <div class="profil-sag">
+                    <h3 style="color: #003366; margin-top: 0; font-size: 20px;">Rakamlarla Gücümüz</h3>
+                    <ul class="hizli-bakis-listesi">
+                        <li><span>Toplam Abone:</span> <strong>54+ Milyon</strong></li>
+                        <li><span>Fiber Altyapı:</span> <strong>440.000+ KM</strong></li>
+                        <li><span>Hizmet Ağı:</span> <strong>81 İl</strong></li>
+                        <li><span>Kuruluş Yılı:</span> <strong>1840</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Bölüm 2: Tarihçe (Zaman Tüneli) -->
+            <section class="timeline-container">
+                <h2 class="alt-baslik" style="text-align: center; margin-bottom: 10px;">Zaman Tüneli</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 30px;">Tarihten bugüne uzanan başarı ve güven hikayemiz.</p>
+                <div class="timeline-akisi">
+                    <div class="timeline-kart">
+                        <span class="timeline-yil">1840</span>
+                        <p>Postahane-i Amire kurularak ülkemizin modern iletişim ağlarının temelleri atıldı.</p>
+                    </div>
+                    <div class="timeline-kart">
+                        <span class="timeline-yil">1995</span>
+                        <p>Telekomünikasyon ve posta hizmetleri ayrıldı; Türk Telekomünikasyon A.Ş. kuruldu.</p>
+                    </div>
+                    <div class="timeline-kart">
+                        <span class="timeline-yil">2005</span>
+                        <p>Blok satış yöntemiyle özelleştirme süreci tamamlanarak yeni bir vizyon dönemi başladı.</p>
+                    </div>
+                    <div class="timeline-kart">
+                        <span class="timeline-yil">2016</span>
+                        <p>Mobil, internet ve sabit hat operasyonları tek bir güçlü marka olan "Türk Telekom" altında birleşti.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bölüm 3: Vizyon, Misyon ve Kurumsal Değerler -->
+            <section class="strateji-grid">
+                <div class="strateji-kart">
+                    <h3>Vizyonumuz</h3>
+                    <p>Türkiye'yi geleceğin yeni nesil teknolojileriyle buluşturan, küresel ölçekte dijital dönüşüme öncülük eden ve her aşamada hayatı kolaylaştıran lider marka olmak.</p>
+                </div>
+                
+                <div class="strateji-kart">
+                    <h3>Misyonumuz</h3>
+                    <p>İletişim teknolojilerinin sınırsız imkânlarını toplumun her bir bireyi için erişilebilir kılmak; insana, sürdürülebilirliğe ve ülke ekonomisine maksimum değer katmak.</p>
+                </div>
+
+                <div class="strateji-kart">
+                    <h3>Değerlerimiz</h3>
+                    <ul style="padding-left: 18px; margin: 0;">
+                        <li style="margin-bottom: 8px;"><strong>İnsan Odaklılık:</strong> Müşterilerimizi ve çalışanlarımızı tüm kararlarımızın kalbinde tutarız.</li>
+                        <li style="margin-bottom: 8px;"><strong>Yenilikçilik:</strong> Teknolojiyi sadece tüketen değil, yerli kaynaklarla üreten taraftayız.</li>
+                        <li><strong>Güvenilirlik:</strong> Şeffaflık, etik ilkeler ve sürdürülebilirlik en büyük rehberimizdir.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Bölüm 4: İnovasyon ve Sürdürülebilirlik (Ekstra Detay) -->
+            <section class="inovasyon-seksonu">
+                <div class="inovasyon-kutu">
+                    <h3>Ar-Ge ve İnovasyon</h3>
+                    <p>Türk Telekom, siber güvenlikten yapay zekâya, 5G altyapı çalışmalarından bulut bilişime kadar çok geniş bir alanda teknoloji üretmektedir. Argela ve Sebit gibi iştiraklerimizle küresel standartlarda patentler geliştiriyor, yerli mühendislik gücümüzü dünyaya ihraç ediyoruz.</p>
+                </div>
+                <div class="inovasyon-kutu">
+                    <h3>Sürdürülebilir Bir Gelecek</h3>
+                    <p>Gelecek nesillere daha temiz bir dünya bırakmak için karbon ayak izimizi her yıl sistematik olarak azaltıyoruz. Güneş enerjisi santrali (GES) yatırımlarımız ve enerji verimliliği projelerimizle, teknolojiyi çevre dostu çözümlerle harmanlıyoruz.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER ALANI -->
+        <footer class="site-footer">
+            <p>&copy; 2025 Türk Telekom Örnek Sitesi. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

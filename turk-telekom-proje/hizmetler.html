@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Telekom - Hizmetlerimiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- GELİŞMİŞ HİZMETLER SAYFASI TASARIM KODLARI -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        /* ZORUNLU SABİT ÜST UYARI ALANI */
+        .sabit-uyari {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background-color: red;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            line-height: 20px;
+            z-index: 9999;
+            font-weight: bold;
+        }
+        .sayfa-kapsayici {
+            margin-top: 20px;
+        }
+        /* Modern Hero Alanı */
+        .modern-hero {
+            background: linear-gradient(135deg, #003366 0%, #002244 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .modern-hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .modern-hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        /* Hizmetler Grid Yapısı */
+        .hizmet-konteyner {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .kategori-vurgu {
+            text-align: center;
+            color: #003366;
+            font-size: 26px;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+        .hizmet-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .hizmet-kart {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 35px;
+            flex: 1 1 350px;
+            max-width: 380px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border-top: 5px solid #003366;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s, border-top-color 0.3s;
+        }
+        .hizmet-kart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border-top-color: #0099cc;
+        }
+        .hizmet-ust h3 {
+            color: #003366;
+            font-size: 22px;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+        .hizmet-ust p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .alt-ozellikler {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+        .alt-ozellikler li {
+            padding: 8px 0;
+            color: #444;
+            font-size: 14px;
+            border-bottom: 1px dashed #eee;
+        }
+        .alt-ozellikler li:last-child {
+            border-bottom: none;
+        }
+        .alt-ozellikler strong {
+            color: #0099cc;
+            margin-right: 5px;
+        }
+        .kart-buton {
+            display: block;
+            text-align: center;
+            background-color: #003366;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background-color 0.3s;
+        }
+        .kart-buton:hover {
+            background-color: #0099cc;
+        }
+        /* Alt Bilgi Şeridi */
+        .altyapi-bilgi {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 60px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            text-align: center;
+            border-left: 6px solid #0099cc;
+        }
+        .altyapi-bilgi h4 {
+            color: #003366;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .altyapi-bilgi p {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZORUNLU SABİT ÜST UYARI ALANI -->
+    <div class="sabit-uyari">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+
+    <div class="sayfa-kapsayici">
+        <!-- HEADER VE MENÜ -->
+        <header class="site-header">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/T%C3%BCrk_Telekom_logo.svg" alt="Türk Telekom" height="40">
+            </div>
+            <nav class="ana-menu">
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="hizmetler.html">Hizmetler</a></li>
+                    <li><a href="kampanyalar.html">Kampanyalar</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- KAHRAMAN (HERO) ALANI -->
+        <section class="modern-hero">
+            <h1>Entegre İletişim Çözümleri</h1>
+            <p>Bireysel ihtiyaçlarınızdan dev kurumsal altyapılara kadar, hayatı kolaylaştıran dijital teknolojiler tek çatıda altında.</p>
+        </section>
+
+        <!-- ANA İÇERİK ALANI -->
+        <main class="hizmet-konteyner">
+            
+            <div class="kategori-vurgu">Tüm İhtiyaçlara Yönelik Dijital Servisler</div>
+
+            <div class="hizmet-grid">
+                
+                <!-- Kart 1: Evde Ultra Fiber İnternet -->
+                <div class="hizmet-kart">
+                    <div class="hizmet-ust">
+                        <h3>Evde Ultra Fiber İnternet</h3>
+                        <p>Türkiye'nin en yaygın fiber altyapısı üzerinden 1000 Mbps'ye varan ışık hızında internet bağlantısı sunuyoruz.</p>
+                        <ul class="alt-ozellikler">
+                            <li><strong>•</strong> Sınırsız ve yüksek hızlı paketler</li>
+                            <li><strong>•</strong> Yeni nesil Wi-Fi 6 modem desteği</li>
+                            <li><strong>•</strong> Ücretsiz kurulum ve 7/24 teknik destek</li>
+                        </ul>
+                    </div>
+                    <a href="kampanyalar.html" class="kart-buton">Paketleri İncele</a>
+                </div>
+
+                <!-- Kart 2: Mobil Dünya (Geleceğin Hızı) -->
+                <div class="hizmet-kart">
+                    <div class="hizmet-ust">
+                        <h3>Mobil İletişim & Prime</h3>
+                        <p>Yüksek kapsama alanı, kesintisiz ses kalitesi ve bol internet içeren faturalı/faturasız tarifelerle özgürce bağlanın.</p>
+                        <ul class="alt-ozellikler">
+                            <li><strong>•</strong> Prime üyelerine özel marka ayrıcalıkları</li>
+                            <li><strong>•</strong> Yurt dışı kullanım ve roaming çözümleri</li>
+                            <li><strong>•</strong> Akıllı cihaz alımında faturaya ek taksit imkanı</li>
+                        </ul>
+                    </div>
+                    <a href="kampanyalar.html" class="kart-buton">Tarifeleri Keşfet</a>
+                </div>
+
+                <!-- Kart 3: Dijital TV ve Eğlence (Tivibu) -->
+                <div class="hizmet-kart">
+                    <div class="hizmet-ust">
+                        <h3>Dijital TV Dünyası (Tivibu)</h3>
+                        <p>Televizyon izleme alışkanlığınızı değiştiren, yayını geri alma ve durdurma özellikli gelişmiş yayın platformu.</p>
+                        <ul class="alt-ozellikler">
+                            <li><strong>•</strong> Canlı yayını 7 güne kadar geri sarma</li>
+                            <li><strong>•</strong> Binlerce popüler film, dizi ve belgesel arşivi</li>
+                            <li><strong>•</strong> Tivibu GO ile cepten, tabletten izleme özgürlüğü</li>
+                        </ul>
+                    </div>
+                    <a href="kampanyalar.html" class="kart-buton">Tivibu'yu Keşfet</a>
+                </div>
+
+                <!-- Kart 4: Yeni Nesil Kurumsal Çözümler -->
+                <div class="hizmet-kart">
+                    <div class="hizmet-ust">
+                        <h3>Yeni Nesil Kurumsal Çözümler</h3>
+                        <p>Küçük işletmelerden büyük holdinglere kadar şirketinizin dijital dönüşümünü hızlandıracak profesyonel iş çözümleri.</p>
+                        <ul class="alt-ozellikler">
+                            <li><strong>•</strong> Güvenli kurumsal veri merkezleri ve bulut bilişim</li>
+                            <li><strong>•</strong> Şirketlere özel metro ethernet ve fiber projeleri</li>
+                            <li><strong>•</strong> DDoS koruması ve uçtan uca siber güvenlik</li>
+                        </ul>
+                    </div>
+                    <a href="iletisim.html" class="kart-buton">Kurumsal Başvuru</a>
+                </div>
+
+                <!-- Kart 5: Dijital Yaşam Servisleri -->
+                <div class="hizmet-kart">
+                    <div class="hizmet-ust">
+                        <h3>Dijital Yaşam Servisleri</h3>
+                        <p>Sadece iletişim değil, günlük hayatınıza eğlence, müzik ve güvenlik katan Türk Telekom dijital uygulamaları.</p>
+                        <ul class="alt-ozellikler">
+                            <li><strong>•</strong> Muud ile reklamsız, sınırsız müzik keyfi</li>
+                            <li><strong>•</strong> Playstore ile en popüler PC ve konsol oyunları</li>
+                            <li><strong>•</strong> E-dergi uygulaması ile yüzlerce yayına erişim</li>
+                        </ul>
+                    </div>
+                    <a href="index.html" class="kart-buton">Uygulamaları İndir</a>
+                </div>
+
+            </div>
+
+            <!-- Alt Altyapı Bilgilendirme Şeridi -->
+            <section class="altyapi-bilgi">
+                <h4>Kesintisiz Gelecek İçin Güçlü Altyapı</h4>
+                <p>Türkiye'nin siber güvenliğini ve dijital iletişim ağlarını yerli teknolojilerle destekliyor, hayatın aktığı her noktada müşterilerimizi her an en yüksek kalitede dünyaya bağlıyoruz.</p>
+            </section>
+
+        </main>
+
+        <!-- FOOTER ALANI -->
+        <footer class="site-footer">
+            <p>&copy; 2025 Türk Telekom Örnek Sitesi. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

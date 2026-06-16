@@ -1,0 +1,136 @@
+/* Genel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    padding-top: 20px; /* Uyarı bandı için boşluk */
+    background-color: #f4f4f4;
+}
+
+/* Zorunlu Sabit Üst Uyarı Alanı (Yönergeye Birebir Uygun) */
+.sabit-uyari {
+    height: 20px;
+    background-color: red;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    line-height: 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Header ve Menü */
+.site-header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.ana-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.ana-menu a {
+    text-decoration: none;
+    color: #003366; /* Türk Telekom Mavisi */
+    font-weight: bold;
+}
+
+.ana-menu a:hover {
+    color: #0099cc;
+}
+
+/* Hero Alanı */
+.hero {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 { margin-bottom: 20px; }
+.hero p { margin-bottom: 30px; font-size: 18px; }
+
+.btn {
+    background-color: white;
+    color: #003366;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* İçerik Kutuları */
+.ozellikler {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px 20px;
+    gap: 20px;
+}
+
+.kutu {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.kutu h3 { color: #003366; margin-bottom: 15px; }
+
+/* Form Tasarımı (İletişim Sayfası İçin) */
+.iletisim-formu {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 8px;
+}
+
+.form-eleman {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-eleman input, .form-eleman textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.gonder-btn {
+    background-color: #003366;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #003366;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Responsive Tasarım (Mobil Uyumluluk) */
+@media (max-width: 768px) {
+    .site-header { flex-direction: column; gap: 15px; }
+    .ozellikler { flex-direction: column; }
+}
