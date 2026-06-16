@@ -1,1 +1,1 @@
-# turk-telekom-webs-tes--s-nav
+# Bu ödev ders projesi amacıyla hazırlanmıştır.
